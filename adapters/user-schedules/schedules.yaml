@@ -1,0 +1,41 @@
+# 定时自动选股配置
+# 文件位置: adapters/user-schedules/
+#
+# 用法:
+#   1. 修改 jobs 列表，配置定时任务
+#   2. 重新加载: POST /schedules/reload
+
+# 默认推送目标（留空则从 FEISHU_DEFAULT_CHAT_ID 环境变量读取）
+default_notify:
+  feishu_chat_id: ""
+
+# 定时任务列表
+jobs:
+  # 早盘选股 — 开盘前运行价值策略
+  - name: "早盘选股 - 价值策略"
+    description: "开盘前运行巴菲特价值投资策略"
+    enabled: true
+    strategy: "buffett_value.yaml"   # adapters/user-strategies/ 中的文件名
+    cron: "15 9 * * 1-5"            # 周一至周五 9:15
+    limit: 10
+    notify:
+      feishu_chat_id: ""
+
+  # 午间选股 — 运行高成长策略
+  - name: "午间选股 - 高成长"
+    description: "午间运行高成长小盘股策略"
+    enabled: true
+    strategy: "growth_high_roe.yaml"
+    cron: "30 11 * * 1-5"           # 11:30
+    limit: 15
+    notify:
+      feishu_chat_id: ""
+
+  # 收盘复盘报告 — 自动生成
+  - name: "收盘复盘报告"
+    description: "每日收盘后自动生成复盘报告并推送"
+    enabled: true
+    type: report                     # 特殊类型: 生成复盘报告而非运行策略
+    cron: "5 15 * * 1-5"            # 周一至周五 15:05
+    notify:
+      feishu_chat_id: ""

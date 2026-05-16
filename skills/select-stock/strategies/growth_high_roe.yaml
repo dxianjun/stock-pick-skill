@@ -1,0 +1,16 @@
+# 高成长策略
+# 筛选标准：中等 PE（有成长预期）、高 ROE、小市值（成长空间大）
+name: 高成长小盘股
+description: 筛选高 ROE、中等估值的小市值成长股
+
+conditions:
+  pe_min: 5        # PE > 5（排除异常低估/亏损）
+  pe_max: 40       # PE < 40（估值尚可）
+  roe_min: 20      # ROE > 20%（高成长标志）
+  market_cap_max: 200  # 市值 < 200 亿（小盘股）
+
+sort:
+  by: ROE
+  order: desc
+
+limit: 20

@@ -1,0 +1,32 @@
+# 盯盘提醒自定义模板
+# 复制此文件开始配置自己的盯盘规则
+#
+# 用法:
+#   1. 复制此文件: cp custom_alert_template.yaml my_alert.yaml
+#   2. 修改 watchlist、rules
+#   3. 重新加载: POST /alerts/reload
+
+name: "我的盯盘规则"
+description: ""
+enabled: false
+
+watchlist:
+  # - code: "sh600519"
+  #   name: "贵州茅台"
+
+interval: 30
+
+rules:
+  # 支持的规则类型:
+  # - price_above:   当前价 > threshold 时触发
+  # - price_below:   当前价 < threshold 时触发
+  # - change_pct_above: 涨跌幅 > threshold (%) 时触发
+  # - change_pct_below: 涨跌幅 < threshold (%) 时触发
+
+  # - type: price_above
+  #   code: "sh600519"
+  #   threshold: 1700.0
+  #   message: "价格突破1700！"
+
+notify:
+  feishu_chat_id: ""  # 留空用全局默认

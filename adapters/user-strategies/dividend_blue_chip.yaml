@@ -1,0 +1,17 @@
+# 红利低波策略
+# 筛选标准：极低 PE、低 PB、低波动
+name: 红利低波
+description: 筛选低估值、低波动的红利型蓝筹，适合防守配置
+
+conditions:
+  pe_min: 0
+  pe_max: 12       # PE < 12（极度低估）
+  pb_max: 1.5      # PB < 1.5（破净边缘）
+  turnover_min: 0.5  # 换手率 > 0.5%（有一定流动性）
+  market_cap_min: 200  # 市值 > 200 亿（大盘蓝筹）
+
+sort:
+  by: 市盈率-动态
+  order: asc
+
+limit: 20

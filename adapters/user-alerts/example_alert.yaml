@@ -1,0 +1,46 @@
+# 盯盘提醒配置示例
+# 文件位置: adapters/user-alerts/
+
+name: "茅台价格提醒"
+description: "贵州茅台价格突破和涨跌幅提醒"
+enabled: true
+
+# 监控的股票列表（新浪代码格式: sh600519 / sz000858 / 600519）
+watchlist:
+  - code: "sh600519"
+    name: "贵州茅台"
+  - code: "sz000858"
+    name: "五粮液"
+
+# 检查间隔（秒），最小 10 秒
+interval: 30
+
+# 提醒规则（任一规则触发即推送）
+rules:
+  # 价格突破
+  - type: price_above
+    code: "sh600519"
+    threshold: 1700.0
+    message: "贵州茅台突破1700元！"
+
+  # 价格跌破
+  - type: price_below
+    code: "sh600519"
+    threshold: 1600.0
+    message: "贵州茅台跌破1600元！"
+
+  # 涨幅超过
+  - type: change_pct_above
+    code: "sz000858"
+    threshold: 3.0
+    message: "五粮液涨幅超过3%！"
+
+  # 跌幅超过
+  - type: change_pct_below
+    code: "sz000858"
+    threshold: -3.0
+    message: "五粮液跌幅超过3%！"
+
+# 推送目标（留空则用全局默认 FEISHU_DEFAULT_CHAT_ID）
+notify:
+  feishu_chat_id: ""

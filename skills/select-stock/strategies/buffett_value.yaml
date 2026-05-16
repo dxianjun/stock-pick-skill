@@ -1,0 +1,17 @@
+# 巴菲特价值投资策略
+# 筛选标准：低 PE、低 PB、高 ROE、稳定盈利
+name: 巴菲特价值投资
+description: 筛选低估值、高 ROE、稳定盈利的优质蓝筹股
+
+conditions:
+  pe_min: 0        # PE > 0（排除亏损股）
+  pe_max: 20       # PE < 20（估值合理）
+  pb_max: 3        # PB < 3（不过度溢价）
+  roe_min: 15      # ROE > 15%（持续高回报）
+  market_cap_min: 100  # 市值 > 100 亿（有一定规模）
+
+sort:
+  by: 市盈率-动态
+  order: asc
+
+limit: 30

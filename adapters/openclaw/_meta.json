@@ -1,0 +1,37 @@
+{
+  "owner": "",
+  "slug": "stock-pick",
+  "displayName": "A股智能选股",
+  "latest": {
+    "version": "1.0.0",
+    "publishedAt": null,
+    "commit": ""
+  },
+  "skills": [
+    {
+      "name": "stock-pick",
+      "path": "skills/select-stock",
+      "description": "A股智能选股 — 条件选股、板块查询、策略选股",
+      "emoji": "📈"
+    },
+    {
+      "name": "stock-pick-data",
+      "path": "skills/financial-data",
+      "description": "A股金融数据查询 — 行情、财务、估值、板块",
+      "emoji": "📊"
+    },
+    {
+      "name": "stock-realtime",
+      "path": "skills/realtime-quote",
+      "description": "A股实时行情 — 新浪财经盘中实时数据",
+      "emoji": "💹"
+    },
+    {
+      "name": "stock-tech-analysis",
+      "path": "skills/tech-analysis",
+      "description": "A股技术分析 — MACD背离、周线趋势、大盘推演",
+      "emoji": "📉"
+    }
+  ],
+  "history": []
+}

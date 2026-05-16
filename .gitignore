@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.pyo
+skills/select-stock/scripts/output/
+adapters/reports/
+.DS_Store
+*.egg-info/
+dist/
+build/
